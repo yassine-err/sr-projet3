@@ -1,0 +1,13 @@
+cas,image,methode,type,description
+1,Set14/img_002 (barbara),GAN,motif répétitif / repliement,les rayures de la nappe repliées dans l'entrée LR sont rendues nettes mais avec une mauvaise orientation et un faux damier
+2,Set14/img_003 (bridge),GAN,artefact en damier,la végétation est remplacée par une grille régulière ; la rambarde reçoit des stries absentes de l'original
+3,Set14/img_014 (zebra),Diffusion,texture naturelle,l'herbe devient un réseau de « veines » et de taches qui n'existent pas
+4,Set14/img_005 (comic),Diffusion,dessin / aplats,les formes du motif camouflage sont déformées et reçoivent un relief inventé
+5,Set14/img_003 (bridge),GAN,artefact en damier,les zones claires et lisses sont couvertes d'une trame fine
+6,Set14/img_014 (zebra),Diffusion,texture naturelle,brins d'herbe ré-inventés avec une autre structure
+7,Set14/img_012 (pepper),Diffusion,forme / relief,relief et reflets ajoutés sur le poivron
+8,Set14/img_005 (comic),Diffusion,dessin / aplats,les branches et la fleur se dissolvent dans une texture rocheuse
+9,Set14/img_010 (man),Diffusion,texture fine (cheveux),mèches et ombres inventées autour du visage
+10,Set14/img_010 (man),Diffusion,texture fine (plumes),les barbes des plumes sont remplacées par des formes sans rapport
+11,Set14/img_007 (flowers),Diffusion,petits détails,les taches roses du pétale disparaissent au profit d'un grain aléatoire
+12,Set14/img_013 (ppt3),Diffusion,texte,lettres déformées (« ything ») ; chaque graine donne une forme de lettre différente
