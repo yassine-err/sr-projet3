@@ -1,0 +1,32 @@
+# Configuration complète pour Google Colab (GPU T4, < 12 Go de VRAM), données DIV2K du guide.
+# Préparer d'abord les données avec notebooks/01_donnees.ipynb.
+scale: 4
+seed: 42
+out_dir: runs/colab_div2k
+
+data:
+  train_dirs: [/content/sr_data/train_tiles]          # tuiles 480x480 de 300 images DIV2K train
+  valid_dirs: [data/raw/DIV2K_valid_HR]               # 50 images DIV2K valid
+  test_dirs: {Set5: data/raw/Set5, Set14: data/raw/Set14}
+  in_memory: false
+  workers: 2
+
+edsr:
+  n_feats: 64
+  n_blocks: 16
+  train: {patch: 192, batch: 16, lr: 0.0002, iters: 30000, minutes: 70, log_every: 200, val_every: 2000}
+
+gan:
+  d_feats: 64
+  vgg_keras_h5: null            # torchvision télécharge VGG19 sur Colab
+  weights: {pixel: 0.01, perceptual: 1.0, adv: 0.005}
+  train: {patch: 128, batch: 16, lr: 0.0001, iters: 15000, minutes: 60, log_every: 200, val_every: 1000}
+
+diffusion:
+  base: 64
+  mults: [1, 2, 4]
+  T: 1000
+  res_scale: 8.0
+  ema: 0.9995
+  sample_steps: 20
+  train: {patch: 128, batch: 16, lr: 0.0002, iters: 40000, minutes: 120, log_every: 200, val_every: 1000000}

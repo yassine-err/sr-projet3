@@ -1,0 +1,34 @@
+# Exécution réduite sur CPU (2 cœurs, sans GPU) : résultats présentés dans le rapport.
+# Entraînement sur BSD100 + Urban100 (DIV2K inaccessible depuis cet environnement),
+# test sur Set5 / Set14 uniquement (jamais vus pendant l'entraînement).
+scale: 4
+seed: 42
+threads: 2
+out_dir: runs/local_cpu
+
+data:
+  train_dirs: [data/raw/BSD100, data/raw/Urban100]
+  valid_from_train: 10        # 10 premières images de chaque dossier = validation (20 au total)
+  test_dirs: {Set5: data/raw/Set5, Set14: data/raw/Set14}
+  in_memory: true
+  workers: 0
+
+edsr:
+  n_feats: 48
+  n_blocks: 8
+  train: {patch: 96, batch: 16, lr: 0.0003, iters: 4000, minutes: 22, log_every: 100, val_every: 500}
+
+gan:
+  d_feats: 32
+  vgg_keras_h5: weights/vgg19_notop.h5
+  weights: {pixel: 0.01, perceptual: 1.0, adv: 0.005}   # pondérations ESRGAN
+  train: {patch: 96, batch: 8, lr: 0.0001, iters: 1500, minutes: 22, log_every: 50, val_every: 250}
+
+diffusion:
+  base: 32
+  mults: [1, 2, 4]
+  T: 1000
+  res_scale: 8.0
+  ema: 0.999
+  sample_steps: 20
+  train: {patch: 64, batch: 16, lr: 0.0002, iters: 6000, minutes: 38, log_every: 100, val_every: 1000000}
