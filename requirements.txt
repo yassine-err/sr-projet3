@@ -1,0 +1,15 @@
+torch>=2.1
+torchvision>=0.16
+numpy
+pillow
+scipy
+scikit-image
+opencv-python-headless
+pandas
+matplotlib
+pyyaml
+psutil
+h5py
+lpips
+gradio>=4.40
+remotezip
