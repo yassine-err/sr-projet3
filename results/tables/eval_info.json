@@ -1,0 +1,6 @@
+{
+  "perceptual_metric": "distance perceptuelle VGG19 (proxy LPIPS)",
+  "device": "cpu",
+  "torch": "2.15.0+cu132",
+  "threads": 2
+}
